@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>PROJECT: EVOLUTION</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#101a30;--panel2:#14223d;--blue:#49baff;--cyan:#8de5ff;--muted:#8ea4c4;--line:#263b5e;--gold:#f4cf76}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17365b 0,transparent 48%),var(--bg);color:#edf6ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:28px 18px 18px;text-align:center;border-bottom:1px solid #234166;background:linear-gradient(180deg,#0c1830dd,#080d1b55)}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800}.logo{font-size:clamp(27px,7vw,42px);letter-spacing:2px;margin:8px 0 3px;text-shadow:0 0 22px #48baff66}.subtitle{color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:18px 14px 42px}.panel{background:linear-gradient(145deg,#13213aee,#0e1729f2);border:1px solid var(--line);border-radius:17px;padding:17px;margin:0 0 14px;box-shadow:0 12px 35px #0004}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.rank{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:13px}.name{font-size:25px;font-weight:800;margin:3px 0}.muted{color:var(--muted);font-size:12px}.level{font-size:28px;font-weight:900;color:var(--cyan)}.bar{height:9px;background:#07101f;border-radius:20px;overflow:hidden;margin:12px 0 5px;border:1px solid #253d60}.fill{height:100%;width:0;background:linear-gradient(90deg,#268bff,#8de5ff);box-shadow:0 0 12px #49baff88;transition:width .25s}
+.section-title{font-size:13px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0a1426;border:1px solid #203654;border-radius:12px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.mission{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #233650}.mission:first-of-type{border-top:0}.mission input{width:20px;height:20px;accent-color:#49baff;flex:none}.mission label{flex:1;font-size:14px}.mission small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.xp{font-size:11px;color:var(--gold);white-space:nowrap;font-weight:800}
+button{border:1px solid #3c8fc6;background:linear-gradient(135deg,#163d66,#102844);color:#eaf8ff;padding:11px 14px;border-radius:10px;font-weight:800;cursor:pointer}button:active{transform:scale(.98)}button.secondary{background:#101b2e;border-color:#2a3e5d;color:#b9cce5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 0}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#173c5c;border:1px solid #57bfff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0009;display:none;z-index:5}
+footer{text-align:center;color:#607895;font-size:10px;letter-spacing:1px;padding:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="kicker">SISTEMA DE DESENVOLVIMENTO PESSOAL</div><h1 class="logo">PROJECT: EVOLUTION</h1><div class="subtitle">SUA JORNADA COMEÇA AGORA</div></header>
+<main>
+<section class="panel">
+ <div class="row"><div><div class="rank">RANK E · CAÇADOR INICIANTE</div><div class="name" id="playerName">BAIANO</div><div class="muted">A evolução é construída um passo de cada vez.</div></div><div class="level">LVL <span id="level">1</span></div></div>
+ <div class="bar"><div class="fill" id="xpBar"></div></div><div class="row muted"><span id="xpText">0 / 100 XP</span><span id="totalXp">0 XP total</span></div>
+</section>
+<section class="panel"><h2 class="section-title">STATUS DO JOGADOR</h2><div class="stats" id="stats">
+ <div class="stat"><b id="statDisc">10</b><span>DISCIPLINA</span></div><div class="stat"><b id="statKnow">10</b><span>CONHECIMENTO</span></div><div class="stat"><b id="statVital">10</b><span>VITALIDADE</span></div><div class="stat"><b id="statFocus">10</b><span>FOCO</span></div><div class="stat"><b id="statOrg">10</b><span>ORGANIZAÇÃO</span></div>
+ </div><p class="notice">Seus atributos representam hábitos e progresso, não seu valor como pessoa.</p></section>
+<section class="panel"><div class="row"><h2 class="section-title">MISSÕES DE HOJE</h2><span class="muted" id="dateLabel"></span></div><div id="missions"></div><div class="actions"><button id="claimBtn">ATUALIZAR MISSÕES</button><button class="secondary" id="resetBtn">REINICIAR PROGRESSO</button></div><p class="notice">Faça as missões no seu ritmo. Descanse quando precisar. Não existe punição por tirar uma pausa.</p></section>
+<section class="panel"><h2 class="section-title">REGISTRO DO SISTEMA</h2><div class="row"><span class="muted">Missões concluídas hoje</span><b id="doneCount">0 / 5</b></div><div class="bar"><div class="fill" id="dayBar"></div></div><p class="notice" id="systemMessage">O sistema aguarda sua primeira missão.</p></section>
+<footer>PROJECT: EVOLUTION · CRIADO PARA SUA JORNADA</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const baseMissions=[
+ {id:'learn',title:'Aprender algo novo',desc:'Estude ou pratique uma habilidade por 15 a 25 minutos.',xp:20,stat:'know'},
+ {id:'move',title:'Movimentar o corpo',desc:'Faça uma atividade leve que você goste, respeitando seus limites.',xp:20,stat:'vital'},
+ {id:'tidy',title:'Organizar seu espaço',desc:'Reserve 5 a 10 minutos para arrumar uma pequena área.',xp:15,stat:'org'},
+ {id:'focus',title:'Tempo de foco',desc:'Conclua uma tarefa importante sem distrações por 15 minutos.',xp:20,stat:'focus'},
+ {id:'reflect',title:'Cuidar de você',desc:'Faça uma pausa, leia ou escreva como foi seu dia.',xp:15,stat:'disc'}
+];
+const today=()=>new Date().toLocaleDateString('en-CA');
+let state;
+try{state=JSON.parse(localStorage.getItem('evolution-save'))||null}catch(e){state=null}
+if(!state)state={xp:0,level:1,stats:{disc:10,know:10,vital:10,focus:10,org:10},day:today(),done:[]};
+if(state.day!==today()){state.day=today();state.done=[];save()}
+function save(){localStorage.setItem('evolution-save',JSON.stringify(state));render()}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',1900)}
+function render(){
+ const level=Math.floor(state.xp/100)+1,within=state.xp%100;state.level=level;
+ document.getElementById('level').textContent=level;document.getElementById('xpText').textContent=within+' / 100 XP';document.getElementById('totalXp').textContent=state.xp+' XP total';document.getElementById('xpBar').style.width=within+'%';
+ for(const [k,id] of Object.entries({disc:'statDisc',know:'statKnow',vital:'statVital',focus:'statFocus',org:'statOrg'}))document.getElementById(id).textContent=state.stats[k];
+ const done=state.done.length;document.getElementById('doneCount').textContent=done+' / '+baseMissions.length;document.getElementById('dayBar').style.width=(done/baseMissions.length*100)+'%';
+ document.getElementById('dateLabel').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+ document.getElementById('missions').innerHTML=baseMissions.map(m=>'<div class="mission"><input type="checkbox" id="'+m.id+'" '+(state.done.includes(m.id)?'checked':'')+' '+(state.done.includes(m.id)?'disabled':'')+'><label for="'+m.id+'">'+m.title+'<small>'+m.desc+'</small></label><span class="xp">+'+m.xp+' XP</span></div>').join('');
+ baseMissions.forEach(m=>{const el=document.getElementById(m.id);el.addEventListener('change',()=>complete(m))});
+ document.getElementById('systemMessage').textContent=done===5?'Todas as missões de hoje foram concluídas. Excelente progresso!':done>0?'Boa! Cada pequena ação conta. Continue no seu ritmo.':'O sistema aguarda sua primeira missão.';
+}
+function complete(m){if(state.done.includes(m.id))return;state.done.push(m.id);state.xp+=m.xp;state.stats[m.stat]+=1;save();toast('MISSÃO CONCLUÍDA · +'+m.xp+' XP')}
+document.getElementById('claimBtn').addEventListener('click',()=>{toast('As missões de hoje já estão disponíveis!')});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Tem certeza? Isso apaga seu XP e atributos salvos neste aparelho.')){state={xp:0,level:1,stats:{disc:10,know:10,vital:10,focus:10,org:10},day:today(),done:[]};save();toast('Progresso reiniciado.')}});
+render();
+</script>
+</body></html>
